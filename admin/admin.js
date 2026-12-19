@@ -166,6 +166,7 @@
   let busy = false;
   async function refresh(force) {
     if (busy) return;
+    if (HOSTED && !session) return; // 서버 페이지: 로그인 전에는 새로 고칠 것이 없다 (로그인 칸을 다시 그리면 적던 글이 지워진다)
     const el = document.getElementById('tab-' + tab);
     if (!force && (document.querySelector('.modal-bg') || (el.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))) return;
     busy = true;
@@ -835,6 +836,7 @@
   // ---------- 서버 방식: 로그인 화면·탭 ----------
   function showLogin(msg) {
     if (!HOSTED) return;
+    tab = 'coupons'; // 서버 페이지에는 이 탭뿐 (3초 자동 새로 고침도 안 한다)
     document.getElementById('tabs').hidden = true;
     document.getElementById('who').replaceChildren();
     for (const b of document.querySelectorAll('.modal-bg')) b.remove();
