@@ -7,16 +7,17 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>뽈뽈 관리</title>
-  <link rel="icon" href="icon.png?v=71afc23362">
-  <link rel="stylesheet" href="admin.css?v=2f7496a616">
+  <link rel="icon" href="icon.png?v=64d3438ecc">
+  <link rel="stylesheet" href="admin.css?v=248ea706a4">
 </head>
 <body>
   <header class="top">
-    <h1><img src="icon.png?v=71afc23362" alt=""> 뽈뽈 관리</h1>
+    <h1><img src="icon.png?v=64d3438ecc" alt=""> 뽈뽈 관리</h1>
     <nav class="tabs" id="tabs">
       <button data-tab="overview" class="on">개요</button>
       <button data-tab="rooms">방 현황</button>
       <button data-tab="friends">테스트 친구</button>
+      <button data-tab="stats">DB 현황</button>
       <button data-tab="coupons">선물·쿠폰</button>
     </nav>
     <span class="operator" id="who"></span>
@@ -27,6 +28,7 @@
     <section id="tab-overview" class="tab"></section>
     <section id="tab-rooms" class="tab" hidden></section>
     <section id="tab-friends" class="tab" hidden></section>
+    <section id="tab-stats" class="tab" hidden></section>
     <section id="tab-coupons" class="tab" hidden></section>
   </main>
 
@@ -36,6 +38,6 @@
   <script src="shared/data.js?v=1cd387184d"></script>
   <script src="shared/appearance.js?v=9f829f433c"></script>
   <script src="shared/art.js?v=8e6084621a"></script>
-  <script src="admin.js?v=212fee36b4"></script>
+  <script src="admin.js?v=b36ce7a334"></script>
 </body>
 </html>

@@ -178,3 +178,12 @@ td.nowrap { white-space: nowrap; }
 tr.dim td { color: var(--muted); }
 .tag.acct { background: #e3f6ea; border-color: #9fd8b5; color: #1f6d43; }
 .tag.guest { background: #f1f1f1; border-color: #c9c9c9; color: #777; }
+
+/* DB 현황 */
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 14px; }
+.bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; min-width: 0; }
+.bar i { display: block; width: 100%; min-height: 2px; background: var(--yolk, #ffd75e); border: 1.5px solid var(--ink); border-radius: 5px 5px 2px 2px; }
+.bar b { font-size: 11px; line-height: 1; }
+.bar small { font-size: 10px; color: var(--muted); }
+.meter { height: 12px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; margin-top: 8px; }
+.meter i { display: block; height: 100%; background: var(--yolk, #ffd75e); }

@@ -1,7 +1,7 @@
 // 뽈뽈 관리 페이지. 사용자 글은 모두 textContent 로만 넣는다
 //   * 이 PC: tools/admin/server.js 가 보내 준다 (npm run admin). 모든 탭
 //   * 서버: GitHub Pages 에 올린 페이지 (npm run admin:publish). config.js 의 window.DESKPET_ADMIN 이 있으면 이 방식.
-//     운영자 계정으로 로그인하고, 선물·쿠폰 탭만 있다. 일은 Edge Function admin 이 운영자 명단을 확인한 뒤에 한다
+//     운영자 계정으로 로그인하고, DB 현황·선물·쿠폰 탭만 있다. 일은 Edge Function admin 이 운영자 명단을 확인한 뒤에 한다
 (function () {
   'use strict';
   const A = window.PetAppearance;
@@ -152,7 +152,7 @@
 
   // ---------- 탭 ----------
   let tab = 'overview';
-  const views = { overview: renderOverview, rooms: renderRooms, friends: renderFriends, coupons: renderCoupons };
+  const views = { overview: renderOverview, rooms: renderRooms, friends: renderFriends, stats: renderStats, coupons: renderCoupons };
   document.getElementById('tabs').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-tab]');
     if (!b) return;
@@ -184,7 +184,8 @@
       setTimeout(() => live.classList.remove('on'), 250);
     }
   }
-  setInterval(() => { if (tab !== 'coupons' && !document.hidden) refresh(); }, 3000);
+  // DB 현황·선물·쿠폰은 서버에 묻는 탭이라 저절로 새로 고치지 않는다 (서버 호출 비용)
+  setInterval(() => { if (tab !== 'coupons' && tab !== 'stats' && !document.hidden) refresh(); }, 3000);
 
   // ---------- 개요 ----------
   async function renderOverview() {
@@ -257,6 +258,81 @@
           h('p', { class: 'hint' }, '접속 중 / 만든 친구'),
           h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => document.querySelector('[data-tab=friends]').click() }, '친구 관리하러 가기')),
         ),
+      ),
+    );
+  }
+
+  // ---------- DB 현황 (서버 Supabase 의 숫자) ----------
+  const TX_KIND = { buy: '아이템 구매', purchase: '사탕 결제', gift: '선물 받기', coupon: '쿠폰 쓰기', admin: '운영자 지급', refund: '환불' };
+  const num = (n) => Number(n || 0).toLocaleString('ko-KR');
+  const bytes = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
+  const DB_LIMIT = 500 * 1048576; // Supabase 무료 요금제 DB 한도
+  async function renderStats() {
+    const { stats: s } = await get('/api/stats');
+    const u = s.users, g = s.groups, c = s.candy, it = s.items, gf = s.gifts;
+    const names = new Map(A.shopItems().map((x) => [x.key, x.name]));
+    const max = Math.max(1, ...s.daily.map((d) => d.n));
+    const kinds = Object.entries(c.tx30 || {}).sort((a, b) => b[1].n - a[1].n);
+    const pct = Math.min(100, (s.db.bytes / DB_LIMIT) * 100);
+    const providers = Object.entries(u.providers || {}).map(([p, n]) => `${p === 'google' ? 'Google' : p === 'email' ? '메일' : p || '기타'} ${num(n)}`).join(' · ') || '-';
+    return h('div', null,
+      h('div', { class: 'row', style: 'margin-bottom:12px' },
+        h('span', { class: 'hint', style: 'margin:0' }, `${when(Date.parse(s.at))} 기준 · 계정 수에서는 시험 계정(@example.com) ${num(u.dev)}개를 뺐어요`),
+        h('span', { class: 'spacer' }),
+        h('button', { class: 'btn small', onclick: () => refresh(true) }, '새로 고침')),
+      h('div', { class: 'grid' },
+        h('div', { class: 'card' },
+          h('h2', null, '👤 계정'),
+          h('div', { class: 'big' }, `${num(u.total)}명`),
+          h('dl', { class: 'kv' },
+            h('dt', null, '새로 가입'), h('dd', null, `오늘 ${num(u.newToday)} · 7일 ${num(u.new7)} · 30일 ${num(u.new30)}`),
+            h('dt', null, '로그인'), h('dd', null, `오늘 ${num(u.loginToday)} · 7일 ${num(u.login7)} · 30일 ${num(u.login30)}`),
+            h('dt', null, '로그인 방식'), h('dd', null, providers),
+            h('dt', null, '운영자'), h('dd', null, `${num(u.admins)}명`)),
+          h('p', { class: 'hint' }, '로그인은 마지막으로 로그인한 때 기준이에요. 켜 둔 앱이 로그인을 이어 가기만 하면 세지 않을 수 있어요.')),
+        h('div', { class: 'card' },
+          h('h2', null, '📈 최근 14일 가입'),
+          h('div', { class: 'bars' }, s.daily.map((d) => h('div', { class: 'bar', title: `${d.d} · ${d.n}명` },
+            h('b', null, d.n ? String(d.n) : ''),
+            h('i', { style: `height:calc((100% - 28px) * ${(d.n / max).toFixed(3)})` }),
+            h('small', null, d.d.slice(8))))),
+          h('p', { class: 'hint' }, '한국 시간 기준 날짜예요.')),
+        h('div', { class: 'card' },
+          h('h2', null, '👥 모임'),
+          h('div', { class: 'big' }, `${num(g.total)}개`),
+          h('dl', { class: 'kv' },
+            h('dt', null, '친구와 함께'), h('dd', null, `${num(g.withFriends)}개 (2명 이상)`),
+            h('dt', null, '모임에 든 사람'), h('dd', null, `${num(g.usersInGroup)}명`),
+            h('dt', null, '가장 큰 모임'), h('dd', null, `${num(g.biggest)}명`),
+            h('dt', null, '새 모임'), h('dd', null, `7일 ${num(g.new7)}개`))),
+        h('div', { class: 'card' },
+          h('h2', null, '🍬 사탕'),
+          h('div', { class: 'big' }, `${num(c.paid + c.free)}개`),
+          h('p', { class: 'hint', style: 'margin-top:0' }, `지금 모두가 가진 사탕 (결제 ${num(c.paid)} · 무료 ${num(c.free)}) · 가진 사람 ${num(c.holders)}명`),
+          kinds.length ? h('table', null,
+            h('tr', null, h('th', null, '최근 30일'), h('th', null, '건수'), h('th', null, '사탕')),
+            kinds.map(([k, v]) => { const d = (v.paid || 0) + (v.free || 0); return h('tr', null, h('td', null, TX_KIND[k] || k), h('td', null, num(v.n)), h('td', null, (d > 0 ? '+' : '') + num(d))); }),
+          ) : h('p', { class: 'hint' }, '최근 30일 거래가 없어요.'),
+          h('p', { class: 'hint' }, `30일 동안 상점에서 산 사람 ${num(c.buyers30)}명 · 사탕을 결제한 사람 ${num(c.payers30)}명`)),
+        h('div', { class: 'card' },
+          h('h2', null, '🎁 아이템·선물'),
+          h('dl', { class: 'kv' },
+            h('dt', null, '가진 아이템'), h('dd', null, `${num(it.owned)}개 (30일 동안 산 것 ${num(it.bought30)})`),
+            h('dt', null, '상점에 파는 것'), h('dd', null, `${num(it.active)}개`),
+            h('dt', null, '선물 받기'), h('dd', null, `${num(gf.claims)}번 (7일 ${num(gf.claims7)})`),
+            h('dt', null, '쿠폰 쓰기'), h('dd', null, `${num(gf.redeems)}번 (7일 ${num(gf.redeems7)})`)),
+          it.top.length ? h('table', { style: 'margin-top:8px' },
+            h('tr', null, h('th', null, '많이 가진 아이템'), h('th', null, '사람')),
+            it.top.map((x) => h('tr', null, h('td', null, names.get(x.key) || x.key), h('td', null, num(x.n))))) : null),
+        h('div', { class: 'card' },
+          h('h2', null, '💾 DB 용량'),
+          h('div', { class: 'big' }, bytes(s.db.bytes)),
+          h('div', { class: 'meter' }, h('i', { style: `width:${Math.max(1, pct).toFixed(1)}%` })),
+          h('p', { class: 'hint', style: 'margin-top:4px' }, `무료 요금제 한도 500 MB 의 ${pct < 0.1 ? '0.1% 미만' : pct.toFixed(1) + '%'}`),
+          h('table', { style: 'margin-top:8px' },
+            h('tr', null, h('th', null, '큰 표'), h('th', null, '줄'), h('th', null, '크기')),
+            s.db.tables.map((t) => h('tr', null, h('td', null, h('span', { class: 'mono' }, t.name)), h('td', null, num(t.rows)), h('td', null, bytes(t.bytes))))),
+          h('p', { class: 'hint' }, '줄 수는 DB 가 어림잡은 값이에요. 요청 수·트래픽 같은 사용량은 Supabase 대시보드에서 봐요.')),
       ),
     );
   }
@@ -836,7 +912,7 @@
   // ---------- 서버 방식: 로그인 화면·탭 ----------
   function showLogin(msg) {
     if (!HOSTED) return;
-    tab = 'coupons'; // 서버 페이지에는 이 탭뿐 (3초 자동 새로 고침도 안 한다)
+    tab = 'coupons'; // 로그인 칸은 선물·쿠폰 탭 자리에 그린다 (3초 자동 새로 고침도 안 한다)
     document.getElementById('tabs').hidden = true;
     document.getElementById('who').replaceChildren();
     for (const b of document.querySelectorAll('.modal-bg')) b.remove();
@@ -859,13 +935,12 @@
   }
   function startHosted() {
     // 이 PC 에 묶인 탭(개요·방 현황·테스트 친구)은 서버 페이지에 없다
-    for (const b of document.querySelectorAll('#tabs button')) b.hidden = b.dataset.tab !== 'coupons';
+    for (const b of document.querySelectorAll('#tabs button')) { b.hidden = b.dataset.tab !== 'coupons' && b.dataset.tab !== 'stats'; b.classList.toggle('on', b.dataset.tab === 'stats'); }
     document.getElementById('tabs').hidden = false;
-    document.querySelector('[data-tab=coupons]').classList.add('on');
     document.getElementById('who').replaceChildren(h('span', { class: 'hint', style: 'margin:0' }, session.email),
       h('button', { class: 'btn small ghost', onclick: logout }, '로그아웃'));
-    tab = 'coupons';
-    for (const s of document.querySelectorAll('.tab')) s.hidden = s.id !== 'tab-coupons';
+    tab = 'stats';
+    for (const s of document.querySelectorAll('.tab')) s.hidden = s.id !== 'tab-stats';
     refresh(true);
   }
 
