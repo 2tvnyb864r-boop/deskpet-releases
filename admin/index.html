@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://pwqqdgvymwsivykdxjfp.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데스크펫 관리</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <h1><img src="icon.png" alt=""> 데스크펫 관리</h1>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">개요</button>
+      <button data-tab="rooms">방 현황</button>
+      <button data-tab="friends">테스트 친구</button>
+      <button data-tab="coupons">선물·쿠폰</button>
+    </nav>
+    <span class="operator" id="who"></span>
+    <span class="live" id="live" title="자동으로 새로 고쳐요">●</span>
+  </header>
+
+  <main>
+    <section id="tab-overview" class="tab"></section>
+    <section id="tab-rooms" class="tab" hidden></section>
+    <section id="tab-friends" class="tab" hidden></section>
+    <section id="tab-coupons" class="tab" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="shared/data.js"></script>
+  <script src="shared/appearance.js"></script>
+  <script src="shared/art.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
