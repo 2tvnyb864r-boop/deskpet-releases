@@ -1,4 +1,4 @@
-// 데스크펫 관리 페이지. 사용자 글은 모두 textContent 로만 넣는다
+// 뽈뽈 관리 페이지. 사용자 글은 모두 textContent 로만 넣는다
 //   * 이 PC: tools/admin/server.js 가 보내 준다 (npm run admin). 모든 탭
 //   * 서버: GitHub Pages 에 올린 페이지 (npm run admin:publish). config.js 의 window.DESKPET_ADMIN 이 있으면 이 방식.
 //     운영자 계정으로 로그인하고, 선물·쿠폰 탭만 있다. 일은 Edge Function admin 이 운영자 명단을 확인한 뒤에 한다
@@ -199,14 +199,14 @@
     return h('div', null,
       h('div', { class: 'grid' },
         h('div', { class: 'card' },
-          h('h2', null, '🐾 내 앱 ', h('small', null, '이 PC 의 데스크펫')),
+          h('h2', null, '🐾 내 앱 ', h('small', null, '이 PC 의 뽈뽈')),
           me.found ? h('dl', { class: 'kv' },
             h('dt', null, '이름'), h('dd', null, me.name || '(아직 안 정함)'),
             h('dt', null, '내 ID'), h('dd', null, h('span', { class: 'mono' }, me.id), copyBtn(me.id)),
             h('dt', null, '지금 모임'), h('dd', null, me.code ? `${(me.groups.find((g) => g.code === me.code) || {}).name || ''} (${me.code})` : '혼자 있기'),
             h('dt', null, '들어간 모임'), h('dd', null, me.groups.length ? me.groups.map((g) => `${g.name} ${g.code}`).join(' · ') : '없음'),
             o.cloud ? null : h('dt', null, '사탕'), o.cloud ? null : h('dd', null, `🍬 ${me.balance.toLocaleString()}개 · 상점 아이템 ${me.owned}개`),
-          ) : h('p', { class: 'hint' }, '이 PC 에서 데스크펫을 한 번도 켜지 않았어요 (설정 파일이 없어요)'),
+          ) : h('p', { class: 'hint' }, '이 PC 에서 뽈뽈을 한 번도 켜지 않았어요 (설정 파일이 없어요)'),
           h('p', { class: 'hint' }, o.cloud ? '사탕·아이템은 서버 계정에 있어요 (선물·쿠폰 탭의 계정 목록).' : '선물을 나에게만 보낼 때 내 ID 를 써요.'),
         ),
         h('div', { class: 'card' },
@@ -277,7 +277,7 @@
     const total = r.rooms.reduce((n, x) => n + x.members.length, 0);
     wrap.append(h('p', { class: 'hint', style: 'margin:-6px 0 14px' }, `방 ${r.rooms.length}개 · 접속 ${total}명 · 릴레이 켠 지 ${r.startedAt ? ago(r.startedAt) : '-'} · `,
       r.auth ? h('span', { class: 'pill ok' }, '계정 확인 켬') : h('span', { class: 'pill warn', title: '앱이 적은 id 를 그대로 믿어요. 상용 배포에서는 켜야 해요' }, '계정 확인 꺼짐')));
-    // 관리자(이 PC 의 데스크펫)가 들어가 있는 방을 맨 위로. 아무도 없어서 릴레이에 방이 없어도 자리는 보여 준다
+    // 관리자(이 PC 의 뽈뽈)가 들어가 있는 방을 맨 위로. 아무도 없어서 릴레이에 방이 없어도 자리는 보여 준다
     const rooms = r.rooms.slice();
     const my = o.myRoom;
     if (my) {
