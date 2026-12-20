@@ -723,17 +723,22 @@
           el('rect', { x: f(cx - 3.1), y: f(cy + 0.7), width: 6.2, height: 2, fill: r[1] }) +
           circ(cx, cy + 5, 1.6, { fill: '#c9b8a6' }) + path(`M${f(cx - 2.4)} ${f(cy + 8.3)} L${f(cx + 2.4)} ${f(cy + 8.3)}`, line(0.8, '#9aa3ad'));
       }
-      case 'flower': {
-        const cx = 50 - B.w * 0.62, cy = B.top + 6;
-        let s = '';
-        for (let i = 0; i < 5; i++) {
-          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-          s += circ(cx + 2.2 * Math.cos(ang), cy + 2.2 * Math.sin(ang), 2.1, fillO(r[1], 1));
-        }
-        return s + circ(cx, cy, 1.6, fillO('#ffd54a', 1));
-      }
+      case 'flower': return ''; // 머리에 꽂는 꽃은 모자에 가려지지 않게 모자 다음에 그린다 (hairFlower)
     }
     return '';
+  }
+
+  // 머리에 꽂는 꽃: 모자를 써도 보이게 모자 위에 그린다 (모자 띠에 꽂은 모양)
+  function hairFlower(a, B) {
+    if (a.acc !== 'flower') return '';
+    const r = D.CLOTH_COLORS[a.accColor].ramp;
+    const cx = 50 - B.w * 0.62, cy = B.top + 6;
+    let s = '';
+    for (let i = 0; i < 5; i++) {
+      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      s += circ(cx + 2.2 * Math.cos(ang), cy + 2.2 * Math.sin(ang), 2.1, fillO(r[1], 1));
+    }
+    return s + circ(cx, cy, 1.6, fillO('#ffd54a', 1));
   }
 
   // ---------- 모자 (머리 꼭대기 가운데 = (0,0), 몸 반폭 23 기준) ----------
@@ -1282,6 +1287,7 @@
     g += outfitNeck(a, B, fc);
     g += accessory(a, B, fc, frame, T);
     g += hat(a, B, facing || 0, T);
+    g += hairFlower(a, B);
     if (bt) g += (bt.behind ? '' : bt.bat) + bt.grip;
     g += fxFront(a, B, T);
 

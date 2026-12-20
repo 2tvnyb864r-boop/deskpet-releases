@@ -32,17 +32,17 @@
     panda:    { name: '판다',     base: '#f8f5ef', dark: '#35303a', light: '#ffffff', inner: '#35303a', nose: 'button', feet: 'dark', hand: 'dark', eye: '#ffffff', patchEyes: true },
     koala:    { name: '코알라',   base: '#aeabb3', dark: '#4b4347', light: '#ebe8ee', inner: '#f3dde3', nose: 'big' },
     // 상점 캐릭터 (price 가 있으면 상점에서 사야 고를 수 있다. fx 는 움직이는 부분이 있다는 표시)
-    tiger:      { name: '아기 호랑이', base: '#f2a65a', dark: '#4b3127', light: '#fff3e2', inner: '#fff3e2', nose: 'pink', price: 800, desc: '줄무늬가 멋진 아기 호랑이' },
-    moonrabbit: { name: '달토끼', base: '#e6e0f7', dark: '#b9a9e3', light: '#f8f6ff', inner: '#f5c1d6', nose: 'pink', price: 900, fx: true, desc: '이마의 초승달이 은은하게 빛나요' },
-    unicorn:    { name: '유니콘', base: '#fdf7f2', dark: '#c8a8e6', light: '#ffffff', inner: '#f7c6d4', nose: 'pink', feet: 'dark', price: 1000, fx: true, desc: '금빛 뿔과 파스텔 갈기' },
-    dragon:     { name: '아기 용', base: '#8fcfa6', dark: '#4e9673', light: '#f7e8b6', inner: '#f7e8b6', nose: 'dots', feet: 'dark', price: 1100, fx: true, desc: '꼬리를 살랑살랑 흔드는 아기 용' },
-    meerkat:    { name: '미어캣', base: '#dcbb8e', dark: '#5a4535', light: '#f4e5cb', inner: '#5a4535', spot: '#c49b70', nose: 'dark', price: 750, desc: '길쭉하게 서서 두리번두리번' },
-    rock:       { name: '돌멩이', base: '#a7a49c', dark: '#7d7a73', light: '#c6c3bb', inner: '#7d7a73', nose: 'none', feet: 'dark', price: 500, desc: '말없이 곁을 지켜 주는 듬직한 돌멩이' },
-    buffbunny:  { name: '근육 토끼', base: '#fbeedd', dark: '#d2ad8a', light: '#fffaf2', inner: '#f3b9ab', nose: 'pink', buff: true, price: 850, desc: '말보다 근육이 먼저! 점프하면 알통 자랑' },
+    tiger:      { name: '아기 호랑이', base: '#f2a65a', dark: '#4b3127', light: '#fff3e2', inner: '#fff3e2', nose: 'pink', price: 400, desc: '줄무늬가 멋진 아기 호랑이' },
+    moonrabbit: { name: '달토끼', base: '#e6e0f7', dark: '#b9a9e3', light: '#f8f6ff', inner: '#f5c1d6', nose: 'pink', price: 450, fx: true, desc: '이마의 초승달이 은은하게 빛나요' },
+    unicorn:    { name: '유니콘', base: '#fdf7f2', dark: '#c8a8e6', light: '#ffffff', inner: '#f7c6d4', nose: 'pink', feet: 'dark', price: 500, fx: true, desc: '금빛 뿔과 파스텔 갈기' },
+    dragon:     { name: '아기 용', base: '#8fcfa6', dark: '#4e9673', light: '#f7e8b6', inner: '#f7e8b6', nose: 'dots', feet: 'dark', price: 550, fx: true, desc: '꼬리를 살랑살랑 흔드는 아기 용' },
+    meerkat:    { name: '미어캣', base: '#dcbb8e', dark: '#5a4535', light: '#f4e5cb', inner: '#5a4535', spot: '#c49b70', nose: 'dark', price: 375, desc: '길쭉하게 서서 두리번두리번' },
+    rock:       { name: '돌멩이', base: '#a7a49c', dark: '#7d7a73', light: '#c6c3bb', inner: '#7d7a73', nose: 'none', feet: 'dark', price: 250, desc: '말없이 곁을 지켜 주는 듬직한 돌멩이' },
+    buffbunny:  { name: '근육 토끼', base: '#fbeedd', dark: '#d2ad8a', light: '#fffaf2', inner: '#f3b9ab', nose: 'pink', buff: true, price: 425, desc: '말보다 근육이 먼저! 점프하면 알통 자랑' },
     // 동물이 아닌 캐릭터. float 는 발 없이 떠다닌다
-    coffee:     { name: '테이크아웃 커피', base: '#fffaf2', dark: '#c99a6b', light: '#ffffff', inner: '#fffaf2', nose: 'none', price: 650, fx: true, desc: '뚜껑에서 김이 모락모락. 출근길 필수템' },
-    ghost:      { name: '꼬마 유령', base: '#f6f3ff', dark: '#d8d0f0', light: '#ffffff', inner: '#f6f3ff', nose: 'none', float: true, price: 800, fx: true, desc: '발 없이 둥실둥실 떠다녀요. 놀래키는 게 취미' },
-    gumiho:     { name: '구미호', base: '#fdf6f3', dark: '#e889a8', light: '#ffffff', inner: '#f6b6cb', nose: 'pink', price: 1200, fx: true, desc: '아홉 꼬리와 푸른 여우불' },
+    coffee:     { name: '테이크아웃 커피', base: '#fffaf2', dark: '#c99a6b', light: '#ffffff', inner: '#fffaf2', nose: 'none', price: 325, fx: true, desc: '뚜껑에서 김이 모락모락. 출근길 필수템' },
+    ghost:      { name: '꼬마 유령', base: '#f6f3ff', dark: '#d8d0f0', light: '#ffffff', inner: '#f6f3ff', nose: 'none', float: true, price: 400, fx: true, desc: '발 없이 둥실둥실 떠다녀요. 놀래키는 게 취미' },
+    gumiho:     { name: '구미호', base: '#fdf6f3', dark: '#e889a8', light: '#ffffff', inner: '#f6b6cb', nose: 'pink', price: 600, fx: true, desc: '아홉 꼬리와 푸른 여우불' },
   };
   const SPECIES_ORDER = ['bear', 'rabbit', 'giraffe', 'cat', 'puppy', 'fox', 'chick', 'owl', 'panda', 'koala', 'tiger', 'meerkat', 'rock', 'buffbunny', 'coffee', 'ghost', 'moonrabbit', 'unicorn', 'dragon', 'gumiho'];
 
@@ -88,9 +88,9 @@
     bowtie:   { name: '나비넥타이', defaultColor: 'red' },
     necktie:  { name: '넥타이', defaultColor: 'navy', accent: true },
     // 상점
-    hanbok:   { name: '색동 한복', defaultColor: 'pink', price: 600, noColor: true, desc: '색동 띠와 고름을 단 설빔' },
-    cape:     { name: '히어로 망토', defaultColor: 'red', price: 500, fx: true, desc: '걸으면 뒤로 펄럭이는 망토' },
-    galaxy:   { name: '은하수 니트', defaultColor: 'navy', price: 700, noColor: true, fx: true, desc: '별이 반짝이는 밤하늘 니트' },
+    hanbok:   { name: '색동 한복', defaultColor: 'pink', price: 300, noColor: true, desc: '색동 띠와 고름을 단 설빔' },
+    cape:     { name: '히어로 망토', defaultColor: 'red', price: 250, fx: true, desc: '걸으면 뒤로 펄럭이는 망토' },
+    galaxy:   { name: '은하수 니트', defaultColor: 'navy', price: 350, noColor: true, fx: true, desc: '별이 반짝이는 밤하늘 니트' },
   };
 
   const HATS = {
@@ -102,13 +102,13 @@
     ribbon: { name: '리본', defaultColor: 'pink' },
     party:  { name: '파티모자', defaultColor: 'purple' },
     // 상점
-    halo:        { name: '천사 링', defaultColor: 'yellow', price: 500, noColor: true, fx: true, desc: '머리 위에 둥실 떠서 빛나요' },
-    wizard:      { name: '마법사 모자', defaultColor: 'purple', price: 550, desc: '달과 별이 박힌 고깔모자' },
-    flowercrown: { name: '꽃 화관', defaultColor: 'pink', price: 450, noColor: true, desc: '여러 색 꽃을 엮은 화관' },
-    frog:        { name: '개구리 모자', defaultColor: 'green', price: 400, desc: '눈이 툭 튀어나온 벙거지' },
-    strawberry:  { name: '딸기 모자', defaultColor: 'red', price: 350, noColor: true, desc: '씨앗까지 콕콕 박힌 딸기' },
-    jokduri:     { name: '족두리', defaultColor: 'black', price: 450, noColor: true, desc: '금꽃과 구슬로 꾸민 작은 관' },
-    gat:         { name: '갓', defaultColor: 'black', price: 500, noColor: true, desc: '비치는 챙에 구슬 갓끈을 단 선비 모자' },
+    halo:        { name: '천사 링', defaultColor: 'yellow', price: 250, noColor: true, fx: true, desc: '머리 위에 둥실 떠서 빛나요' },
+    wizard:      { name: '마법사 모자', defaultColor: 'purple', price: 275, desc: '달과 별이 박힌 고깔모자' },
+    flowercrown: { name: '꽃 화관', defaultColor: 'pink', price: 225, noColor: true, desc: '여러 색 꽃을 엮은 화관' },
+    frog:        { name: '개구리 모자', defaultColor: 'green', price: 200, desc: '눈이 툭 튀어나온 벙거지' },
+    strawberry:  { name: '딸기 모자', defaultColor: 'red', price: 175, noColor: true, desc: '씨앗까지 콕콕 박힌 딸기' },
+    jokduri:     { name: '족두리', defaultColor: 'black', price: 225, noColor: true, desc: '금꽃과 구슬로 꾸민 작은 관' },
+    gat:         { name: '갓', defaultColor: 'black', price: 250, noColor: true, desc: '비치는 챙에 구슬 갓끈을 단 선비 모자' },
   };
 
   const ACCESSORIES = {
@@ -119,37 +119,37 @@
     flower:     { name: '꽃', defaultColor: 'pink' },
     idbadge:    { name: '사원증', defaultColor: 'red' },
     // 상점
-    heartglasses: { name: '하트 안경', defaultColor: 'pink', price: 300, desc: '하트 모양 렌즈에 반짝 하이라이트' },
-    monocle:      { name: '외알 안경', defaultColor: 'yellow', price: 300, desc: '금테에 줄이 늘어진 신사 안경' },
-    headphones:   { name: '헤드폰', defaultColor: 'mint', price: 400, desc: '집중 모드에 딱 맞는 큼직한 헤드폰' },
-    balloon:      { name: '하트 풍선', defaultColor: 'red', price: 450, fx: true, desc: '손에 쥐고 다니는 둥실 풍선' },
-    bokjumeoni:   { name: '복주머니', defaultColor: 'red', price: 350, fx: true, desc: '손에 달랑달랑 매단 금박 복주머니' },
-    norigae:      { name: '노리개', defaultColor: 'pink', price: 350, desc: '매듭과 옥 장식에 술을 늘어뜨린 노리개' },
+    heartglasses: { name: '하트 안경', defaultColor: 'pink', price: 150, desc: '하트 모양 렌즈에 반짝 하이라이트' },
+    monocle:      { name: '외알 안경', defaultColor: 'yellow', price: 150, desc: '금테에 줄이 늘어진 신사 안경' },
+    headphones:   { name: '헤드폰', defaultColor: 'mint', price: 200, desc: '집중 모드에 딱 맞는 큼직한 헤드폰' },
+    balloon:      { name: '하트 풍선', defaultColor: 'red', price: 225, fx: true, desc: '손에 쥐고 다니는 둥실 풍선' },
+    bokjumeoni:   { name: '복주머니', defaultColor: 'red', price: 175, fx: true, desc: '손에 달랑달랑 매단 금박 복주머니' },
+    norigae:      { name: '노리개', defaultColor: 'pink', price: 175, desc: '매듭과 옥 장식에 술을 늘어뜨린 노리개' },
   };
 
   // 효과: 캐릭터 둘레에서 움직이는 장식. 전부 상점 아이템이고 색은 정해져 있다
   const EFFECTS = {
     none:    { name: '없음' },
-    sparkle: { name: '반짝반짝', price: 600, noColor: true, fx: true, desc: '별빛이 번갈아 반짝여요' },
-    hearts:  { name: '하트 뿅뿅', price: 650, noColor: true, fx: true, desc: '하트가 몽글몽글 떠올라요' },
-    notes:   { name: '흥얼흥얼', price: 600, noColor: true, fx: true, desc: '음표가 흔들리며 날아가요' },
-    rain:    { name: '먹구름', price: 500, noColor: true, fx: true, desc: '머리 위에만 비가 내려요' },
-    rainbow: { name: '무지개 오라', price: 800, noColor: true, fx: true, desc: '몸 뒤로 무지개가 은은하게 빛나요' },
+    sparkle: { name: '반짝반짝', price: 300, noColor: true, fx: true, desc: '별빛이 번갈아 반짝여요' },
+    hearts:  { name: '하트 뿅뿅', price: 325, noColor: true, fx: true, desc: '하트가 몽글몽글 떠올라요' },
+    notes:   { name: '흥얼흥얼', price: 300, noColor: true, fx: true, desc: '음표가 흔들리며 날아가요' },
+    rain:    { name: '먹구름', price: 250, noColor: true, fx: true, desc: '머리 위에만 비가 내려요' },
+    rainbow: { name: '무지개 오라', price: 400, noColor: true, fx: true, desc: '몸 뒤로 무지개가 은은하게 빛나요' },
   };
 
   // 방망이: 친구 펫을 칠 때 휘두르는 것. 기본은 나무 배트, 나머지는 상점에서 산다
   // hit 은 치는 순간 내 펫이 외치는 소리, ball 이 있으면 세게 친 때 "홈런!"
   const BATS = {
     wood:     { name: '나무 배트', hit: '딱! ⚾', ball: true },
-    gold:     { name: '황금 배트', price: 700, noColor: true, fx: true, ball: true, hit: '따아악! ✨', desc: '번쩍번쩍 빛나는 황금 배트' },
-    candy:    { name: '사탕 배트', price: 450, noColor: true, ball: true, hit: '와작! 🍭', desc: '빨간 줄무늬 사탕 배트' },
-    starry:   { name: '별빛 배트', price: 600, noColor: true, fx: true, ball: true, hit: '쾅! 🌟', desc: '밤하늘 배트에 별이 반짝여요' },
-    hammer:   { name: '뿅망치', price: 400, noColor: true, hit: '뿅! 🔨', desc: '맞아도 안 아픈 장난감 망치' },
-    leek:     { name: '대파', price: 350, noColor: true, hit: '파악! 🥬', desc: '싱싱한 대파 한 단' },
-    fish:     { name: '고등어', price: 400, noColor: true, hit: '철썩! 🐟', desc: '꼬리를 잡고 휘두르는 고등어' },
-    pillow:   { name: '베개', price: 450, noColor: true, hit: '퐁! ☁️', desc: '휘두르면 깃털이 날려요' },
-    baguette: { name: '바게트', price: 350, noColor: true, hit: '바삭! 🥖', desc: '갓 구운 딱딱한 바게트' },
-    wand:     { name: '요술봉', price: 650, noColor: true, fx: true, hit: '뾰로롱! ✨', desc: '별이 반짝이는 요술봉' },
+    gold:     { name: '황금 배트', price: 350, noColor: true, fx: true, ball: true, hit: '따아악! ✨', desc: '번쩍번쩍 빛나는 황금 배트' },
+    candy:    { name: '사탕 배트', price: 225, noColor: true, ball: true, hit: '와작! 🍭', desc: '빨간 줄무늬 사탕 배트' },
+    starry:   { name: '별빛 배트', price: 300, noColor: true, fx: true, ball: true, hit: '쾅! 🌟', desc: '밤하늘 배트에 별이 반짝여요' },
+    hammer:   { name: '뿅망치', price: 200, noColor: true, hit: '뿅! 🔨', desc: '맞아도 안 아픈 장난감 망치' },
+    leek:     { name: '대파', price: 175, noColor: true, hit: '파악! 🥬', desc: '싱싱한 대파 한 단' },
+    fish:     { name: '고등어', price: 200, noColor: true, hit: '철썩! 🐟', desc: '꼬리를 잡고 휘두르는 고등어' },
+    pillow:   { name: '베개', price: 225, noColor: true, hit: '퐁! ☁️', desc: '휘두르면 깃털이 날려요' },
+    baguette: { name: '바게트', price: 175, noColor: true, hit: '바삭! 🥖', desc: '갓 구운 딱딱한 바게트' },
+    wand:     { name: '요술봉', price: 325, noColor: true, fx: true, hit: '뾰로롱! ✨', desc: '별이 반짝이는 요술봉' },
   };
 
   /*
