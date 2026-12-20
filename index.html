@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뽈뽈</title>
+  <meta name="description" content="작업표시줄 위를 걸어 다니는 데스크톱 펫. 모임 친구의 펫이 내 화면에 놀러 오고, 말풍선·쪽지·그림 퀴즈로 같이 놀 수 있어요.">
+  <link rel="icon" href="icon.png?v=64d3438ecc">
+  <link rel="stylesheet" href="site.css?v=078560a80d">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png?v=64d3438ecc" alt="" width="28" height="28">뽈뽈</a>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#characters">캐릭터</a>
+      <a href="#install">설치</a>
+      <a href="#releases">업데이트</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>바탕화면 위를 걸어 다니는<br>작은 친구</h1>
+      <p class="lead">일하는 동안 작업표시줄 위를 걸어 다니는 데스크톱 펫이에요.<br>모임 친구의 펫이 내 화면에 놀러 오고, 말을 걸고, 같이 게임도 해요.</p>
+      <div class="cta">
+        <a class="btn" id="dl-main" href="#install">내려받기</a>
+        <a class="link" id="dl-other" href="#install">설치 방법</a>
+      </div>
+      <p class="fine" id="dl-note">윈도우 10·11, macOS · 무료 · 사내 시험판</p>
+
+      <div class="desk" id="desk" aria-label="펫들이 작업표시줄 위를 걸어 다니는 모습">
+        <div class="stage" id="stage"></div>
+        <div class="taskbar" aria-hidden="true"><span class="clock" id="clock"></span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>기능</h2>
+      <dl class="features">
+        <div><dt>항상 화면에 있는 펫</dt><dd>다른 창 위에서 걷고, 쉬고, 졸아요. 끌어서 던질 수 있고, 마우스를 대면 눈이 따라와요.</dd></div>
+        <div><dt>친구 모임</dt><dd>초대 코드로 모임을 만들면 친구 펫이 내 화면에 걸어 들어와요. 집중·자리비움·퇴근 상태도 보여요.</dd></div>
+        <div><dt>말풍선과 쪽지</dt><dd>단축키로 한마디 하면 모임 친구 화면에 말풍선이 떠요. 꺼져 있는 친구에게는 쪽지를 맡겨 둬요.</dd></div>
+        <div><dt>그림 퀴즈</dt><dd>한 명이 15초 동안 그리면 그림이 한 번에 공개되고, 나머지가 30초 안에 맞혀요.</dd></div>
+        <div><dt>커피 내기</dt><dd>사다리타기나 10초 맞추기로 오늘 커피 살 사람을 정해요.</dd></div>
+        <div><dt>할 일 판</dt><dd>나만 보는 할 일 메모가 바탕화면 구석에 붙어 있어요.</dd></div>
+        <div><dt>알림과 일정 연동</dt><dd>물 마시기·스트레칭·퇴근 시간을 펫이 알려 줘요. 캘린더나 Teams, Slack 을 이으면 회의 중엔 집중 상태가 돼요.</dd></div>
+        <div><dt>꾸미기와 상점</dt><dd>모자·옷·소품을 골라 입혀요. 사탕으로 특별 캐릭터와 아이템을 살 수 있어요.</dd></div>
+      </dl>
+    </section>
+
+    <section id="characters">
+      <h2>캐릭터</h2>
+      <p class="sub">앱에 들어 있는 그대로예요. 골라서 입혀 보세요.</p>
+      <div class="dress">
+        <div class="preview-box">
+          <div class="preview" id="preview" title="누르면 점프해요"></div>
+          <p class="preview-name" id="preview-name"></p>
+          <p class="preview-desc" id="preview-desc"></p>
+          <div class="acts">
+            <button data-anim="walk">걷기</button>
+            <button data-anim="jump">점프</button>
+            <button data-anim="wave">인사</button>
+            <button data-anim="sleep">잠자기</button>
+            <button id="dice">아무거나</button>
+          </div>
+        </div>
+        <div class="pickers">
+          <div class="tabs" role="tablist">
+            <button class="on" data-slot="species">캐릭터</button>
+            <button data-slot="hat">모자</button>
+            <button data-slot="outfit">옷</button>
+            <button data-slot="acc">소품</button>
+            <button data-slot="fx">효과</button>
+          </div>
+          <div class="grid" id="pick-grid"></div>
+          <div class="colors" id="colors" hidden></div>
+          <p class="hint">가격이 붙은 것은 상점에서 사탕으로 사요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>설치</h2>
+      <p class="sub">아직 정식 서명이 없는 사내 시험판이라, 처음 한 번은 아래처럼 해 주세요.</p>
+      <div class="install">
+        <div class="os" id="os-win">
+          <h3>윈도우</h3>
+          <ol>
+            <li><a id="dl-win" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest">설치 파일</a>을 받아 실행해요.</li>
+            <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보</b> → <b>실행</b>을 눌러요.</li>
+            <li>관리자 권한 없이 바로 설치되고 켜져요.</li>
+          </ol>
+          <p class="note">새 버전이 나오면 앱이 알려 주고, <b>업데이트</b>를 누르면 알아서 설치돼요. 지우려면 설정 → 앱 → 뽈뽈 → 제거.</p>
+        </div>
+        <div class="os" id="os-mac">
+          <h3>macOS</h3>
+          <ol>
+            <li>터미널을 열어요. (Spotlight 에서 "터미널")</li>
+            <li>아래 한 줄을 붙여 넣고 Enter.</li>
+          </ol>
+          <div class="cmd"><code id="mac-cmd">curl -fsSL https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest/download/install-mac.sh | bash</code><button id="copy-cmd">복사</button></div>
+          <p class="note">M1 이후·인텔 모두 돼요. 응용 프로그램 폴더에 설치되고 위쪽 메뉴 막대에 아이콘이 생겨요. 업데이트는 앱의 <b>업데이트</b> 버튼으로 해요.</p>
+        </div>
+      </div>
+      <h3 class="after-title">켜고 나서</h3>
+      <ol class="after">
+        <li>이름을 정하고 캐릭터를 꾸며요.</li>
+        <li>Google 계정으로 로그인해요. 모임과 상점에 필요해요.</li>
+        <li>친구·모임 탭에서 모임을 만들어 초대 코드를 나누거나, 받은 코드로 들어가요.</li>
+      </ol>
+    </section>
+
+    <section id="releases">
+      <h2>업데이트</h2>
+      <div id="timeline"><p class="sub">불러오는 중…</p></div>
+      <p><a class="link" id="all-releases" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases">지난 버전 모두 보기</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">뽈뽈 · 사내 시험판</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared/data.js?v=1cd387184d"></script>
+  <script src="shared/appearance.js?v=dc6ed20d44"></script>
+  <script src="shared/art.js?v=a37df376d9"></script>
+  <script src="shared/render.js?v=94c112d1e8"></script>
+  <script src="releases.js?v=b271491180"></script>
+  <script src="site.js?v=a98c063b37"></script>
+</body>
+</html>
