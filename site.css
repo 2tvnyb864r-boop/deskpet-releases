@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Jua';
-  src: url('fonts/Jua.woff2') format('woff2');
+  src: url('fonts/Jua.woff2?v=0bdf57f4ad') format('woff2');
   font-display: swap;
 }
 
@@ -41,6 +41,24 @@ main, .top { max-width: 1080px; margin: 0 auto; padding-left: 28px; padding-righ
 .section { padding-top: 88px; }
 h2 { font: 2rem var(--title); }
 .sub { margin: 4px 0 0; color: var(--soft); }
+
+/* 접기·펼치기: 섹션 제목과 업데이트 항목을 누르면 접힌다 */
+.fold > summary, .rel > summary { display: flex; align-items: center; gap: 12px; width: fit-content; list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker, .rel > summary::-webkit-details-marker { display: none; }
+.fold > summary::after, .rel > summary::after {
+  content: ''; flex: none; width: 9px; height: 9px; margin-top: -5px; border: solid var(--faint); border-width: 0 2px 2px 0;
+  transform: rotate(45deg); transition: transform .2s, margin .2s;
+}
+.fold:not([open]) > summary::after, .rel:not([open]) > summary::after { transform: rotate(-45deg); margin-top: 0; }
+.fold > summary:hover::after, .rel > summary:hover::after { border-color: var(--ink); }
+.fold > summary:focus-visible, .rel > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+/* 지원하는 브라우저(크롬 131+)에서는 부드럽게 열고 닫는다. overflow: clip 은 스크롤 상자를 만들지 않아 미리보기 카드의 sticky 가 그대로 된다 */
+:root { interpolate-size: allow-keywords; }
+.fold::details-content, .rel::details-content {
+  block-size: 0; overflow: clip; overflow-clip-margin: 8px;
+  transition: block-size .25s ease, content-visibility .25s allow-discrete;
+}
+.fold[open]::details-content, .rel[open]::details-content { block-size: auto; }
 
 /* 단추 */
 .btn {
@@ -175,7 +193,8 @@ h2 { font: 2rem var(--title); }
 
 /* 업데이트 */
 #timeline { margin-top: 16px; }
-.rel { padding: 20px 0; border-bottom: 1px dashed var(--line); }
+.rel { padding: 16px 0; border-bottom: 1px dashed var(--line); }
+.rel > summary { padding: 4px 0; }
 .rel h3 { font: 1.25rem var(--title); }
 .rel h3 span { font: .88rem 'Malgun Gothic', sans-serif; color: var(--faint); margin-left: 10px; }
 .rel ul { margin: 6px 0 0; padding-left: 1.2em; }
@@ -205,5 +224,7 @@ h2 { font: 2rem var(--title); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .fold > summary::after, .rel > summary::after { transition: none; }
+  /* ::details-content 를 모르는 브라우저가 위 규칙까지 버리지 않게 따로 둔다 */
+  .fold::details-content, .rel::details-content { transition: none; }
 }

@@ -13,7 +13,8 @@
   <meta property="og:image" content="https://2tvnyb864r-boop.github.io/deskpet-releases/icon.png">
   <meta property="og:description" content="작업표시줄 위를 걸어 다니는 데스크톱 펫. 윈도우·macOS">
   <link rel="icon" href="icon.png?v=64d3438ecc">
-  <link rel="stylesheet" href="site.css?v=98b8b60f36">
+  <link rel="preload" href="fonts/Jua.woff2?v=0bdf57f4ad" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=cc2462d238">
 </head>
 <body>
   <header class="top">
@@ -53,128 +54,136 @@
     </section>
 
     <section class="section" id="features">
-      <h2>이런 걸 해요</h2>
-      <div class="features">
-        <div class="group">
-          <h3>혼자 켜 둬도</h3>
-          <dl>
-            <dt>늘 화면에 있는 펫</dt>
-            <dd>다른 창 위에서 걷고, 쉬고, 졸아요. 끌어서 던질 수 있고, 마우스를 대면 눈이 따라와요. 표정은 그때그때 알아서 바뀌어요.</dd>
-            <dt>할 일 판</dt>
-            <dd>나만 보는 할 일 메모가 바탕화면 구석에 붙어 있어서 바로 체크할 수 있어요.</dd>
-            <dt>생활 알림 · 일정 연동</dt>
-            <dd>물 마시기, 스트레칭, 퇴근 시간을 펫이 알려 줘요. 캘린더·Teams·Slack 을 이으면 회의 중엔 알아서 집중 상태가 돼요.</dd>
-            <dt>꾸미기 · 상점</dt>
-            <dd>모자, 옷, 소품, 효과를 골라 입혀요. 사탕으로 특별 캐릭터와 아이템을 살 수 있어요.</dd>
-          </dl>
+      <details class="fold" open>
+        <summary><h2>이런 걸 해요</h2></summary>
+        <div class="features">
+          <div class="group">
+            <h3>혼자 켜 둬도</h3>
+            <dl>
+              <dt>늘 화면에 있는 펫</dt>
+              <dd>다른 창 위에서 걷고, 쉬고, 졸아요. 끌어서 던질 수 있고, 마우스를 대면 눈이 따라와요. 표정은 그때그때 알아서 바뀌어요.</dd>
+              <dt>할 일 판</dt>
+              <dd>나만 보는 할 일 메모가 바탕화면 구석에 붙어 있어서 바로 체크할 수 있어요.</dd>
+              <dt>생활 알림 · 일정 연동</dt>
+              <dd>물 마시기, 스트레칭, 퇴근 시간을 펫이 알려 줘요. 캘린더·Teams·Slack 을 이으면 회의 중엔 알아서 집중 상태가 돼요.</dd>
+              <dt>꾸미기 · 상점</dt>
+              <dd>모자, 옷, 소품, 효과를 골라 입혀요. 사탕으로 특별 캐릭터와 아이템을 살 수 있어요.</dd>
+            </dl>
+          </div>
+          <div class="group">
+            <h3>친구랑 모이면</h3>
+            <dl>
+              <dt>친구 모임</dt>
+              <dd>초대 코드로 모임을 만들면 친구 펫이 내 화면에 걸어 들어와요. 집중·자리비움·퇴근 상태도 보여요.</dd>
+              <dt>말풍선 · 쪽지</dt>
+              <dd>단축키로 한마디 하면 모임 친구 화면의 내 펫 위에 말풍선이 떠요. 쪽지에는 그림을 그려 보낼 수도 있고, 꺼져 있는 친구에게는 맡겨 둬요.</dd>
+              <dt>그림 퀴즈</dt>
+              <dd>한 명이 15초 동안 몰래 그리면 그림이 한 번에 공개되고, 나머지가 30초 안에 맞혀요.</dd>
+              <dt>커피 내기 · 야구 배트</dt>
+              <dd>사다리타기나 10초 맞추기로 커피 살 사람을 정해요. 얄미운 친구 펫은 배트로 날려 보내요.</dd>
+            </dl>
+          </div>
         </div>
-        <div class="group">
-          <h3>친구랑 모이면</h3>
-          <dl>
-            <dt>친구 모임</dt>
-            <dd>초대 코드로 모임을 만들면 친구 펫이 내 화면에 걸어 들어와요. 집중·자리비움·퇴근 상태도 보여요.</dd>
-            <dt>말풍선 · 쪽지</dt>
-            <dd>단축키로 한마디 하면 모임 친구 화면의 내 펫 위에 말풍선이 떠요. 꺼져 있는 친구에게는 쪽지를 맡겨 둬요.</dd>
-            <dt>그림 퀴즈</dt>
-            <dd>한 명이 15초 동안 몰래 그리면 그림이 한 번에 공개되고, 나머지가 30초 안에 맞혀요.</dd>
-            <dt>커피 내기 · 야구 배트</dt>
-            <dd>사다리타기나 10초 맞추기로 커피 살 사람을 정해요. 얄미운 친구 펫은 배트로 날려 보내요.</dd>
-          </dl>
-        </div>
-      </div>
+      </details>
     </section>
 
     <section class="section" id="characters">
-      <h2>캐릭터</h2>
-      <p class="sub">앱에 들어 있는 그림 그대로예요. 골라서 입혀 보세요.</p>
-      <div class="dress">
-        <div class="preview-card">
-          <div class="preview" id="preview" title="누르면 점프해요"></div>
-          <p class="preview-name" id="preview-name"></p>
-          <p class="preview-desc" id="preview-desc"></p>
-          <div class="acts">
-            <button data-anim="walk">걷기</button>
-            <button data-anim="jump">점프</button>
-            <button data-anim="wave">인사</button>
-            <button data-anim="sleep">잠자기</button>
-            <button id="dice">아무거나</button>
+      <details class="fold" open>
+        <summary><h2>캐릭터</h2></summary>
+        <p class="sub">앱에 들어 있는 그림 그대로예요. 골라서 입혀 보세요.</p>
+        <div class="dress">
+          <div class="preview-card">
+            <div class="preview" id="preview" title="누르면 점프해요"></div>
+            <p class="preview-name" id="preview-name"></p>
+            <p class="preview-desc" id="preview-desc"></p>
+            <div class="acts">
+              <button data-anim="walk">걷기</button>
+              <button data-anim="jump">점프</button>
+              <button data-anim="wave">인사</button>
+              <button data-anim="sleep">잠자기</button>
+              <button id="dice">아무거나</button>
+            </div>
+          </div>
+          <div class="pickers">
+            <div class="tabs">
+              <button class="on" aria-pressed="true" data-slot="species">캐릭터</button>
+              <button data-slot="hat">모자</button>
+              <button data-slot="outfit">옷</button>
+              <button data-slot="acc">소품</button>
+              <button data-slot="fx">효과</button>
+            </div>
+            <div class="grid" id="pick-grid"></div>
+            <div class="colors" id="colors" hidden></div>
+            <p class="hint">가격이 붙은 것은 상점에서 사탕으로 사요.</p>
           </div>
         </div>
-        <div class="pickers">
-          <div class="tabs">
-            <button class="on" aria-pressed="true" data-slot="species">캐릭터</button>
-            <button data-slot="hat">모자</button>
-            <button data-slot="outfit">옷</button>
-            <button data-slot="acc">소품</button>
-            <button data-slot="fx">효과</button>
-          </div>
-          <div class="grid" id="pick-grid"></div>
-          <div class="colors" id="colors" hidden></div>
-          <p class="hint">가격이 붙은 것은 상점에서 사탕으로 사요.</p>
-        </div>
-      </div>
+      </details>
     </section>
 
     <section class="section" id="install">
-      <h2>설치</h2>
-      <p class="sub">아직 정식 서명이 없는 사내 시험판이라, 처음 한 번은 아래처럼 해 주세요.</p>
-      <div class="os-tabs">
-        <button data-os="win" class="on" aria-pressed="true">윈도우</button>
-        <button data-os="mac">macOS</button>
-      </div>
+      <details class="fold" open>
+        <summary><h2>설치</h2></summary>
+        <p class="sub">아직 정식 서명이 없는 사내 시험판이라, 처음 한 번은 아래처럼 해 주세요.</p>
+        <div class="os-tabs">
+          <button data-os="win" class="on" aria-pressed="true">윈도우</button>
+          <button data-os="mac">macOS</button>
+        </div>
 
-      <div class="install" data-pane="win">
-        <ol class="steps">
-          <li>
-            <b>설치 파일 받기</b>
-            <p>윈도우 10·11 (64비트)</p>
-            <a class="btn small" id="dl-win" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest">윈도우용 받기</a>
-          </li>
-          <li>
-            <b>경고 창이 뜨면</b>
-            <p>"Windows의 PC 보호" 창에서 <kbd>추가 정보</kbd> → <kbd>실행</kbd>을 눌러요. 서명이 없어서 처음 한 번만 떠요.</p>
-          </li>
-          <li>
-            <b>끝</b>
-            <p>관리자 권한 없이 바로 설치되고 켜져요. 바탕화면과 시작 메뉴에 뽈뽈 바로 가기가 생겨요.</p>
-          </li>
-        </ol>
-        <p class="note">새 버전이 나오면 앱이 알려 주고, <b>업데이트</b>를 누르면 알아서 설치돼요. 지우려면 설정 → 앱 → 뽈뽈 → 제거.</p>
-      </div>
+        <div class="install" data-pane="win">
+          <ol class="steps">
+            <li>
+              <b>설치 파일 받기</b>
+              <p>윈도우 10·11 (64비트)</p>
+              <a class="btn small" id="dl-win" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest">윈도우용 받기</a>
+            </li>
+            <li>
+              <b>경고 창이 뜨면</b>
+              <p>"Windows의 PC 보호" 창에서 <kbd>추가 정보</kbd> → <kbd>실행</kbd>을 눌러요. 서명이 없어서 처음 한 번만 떠요.</p>
+            </li>
+            <li>
+              <b>끝</b>
+              <p>관리자 권한 없이 바로 설치되고 켜져요. 바탕화면과 시작 메뉴에 뽈뽈 바로 가기가 생겨요.</p>
+            </li>
+          </ol>
+          <p class="note">새 버전이 나오면 앱이 알려 주고, <b>업데이트</b>를 누르면 알아서 설치돼요. 지우려면 설정 → 앱 → 뽈뽈 → 제거.</p>
+        </div>
 
-      <div class="install" data-pane="mac" hidden>
-        <ol class="steps">
-          <li>
-            <b>터미널 열기</b>
-            <p><kbd>⌘</kbd> + <kbd>Space</kbd> 로 Spotlight 를 열고 "터미널"을 입력해요.</p>
-          </li>
-          <li>
-            <b>한 줄 붙여 넣고 Enter</b>
-            <div class="cmd"><code id="mac-cmd">curl -fsSL https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest/download/install-mac.sh | bash</code><button id="copy-cmd">복사</button></div>
-            <p>칩(M1 이후·인텔)에 맞는 파일을 받아 응용 프로그램 폴더에 설치하고 켜요. 비밀번호는 묻지 않아요.</p>
-          </li>
-          <li>
-            <b>끝</b>
-            <p>Dock 대신 위쪽 메뉴 막대에 뽈뽈 아이콘이 생겨요.</p>
-          </li>
-        </ol>
-        <p class="note">브라우저로 받은 서명 없는 앱은 macOS 가 막아서 터미널로 설치해요. 업데이트는 앱의 <b>업데이트</b> 버튼으로 하면 돼요.</p>
-      </div>
+        <div class="install" data-pane="mac" hidden>
+          <ol class="steps">
+            <li>
+              <b>터미널 열기</b>
+              <p><kbd>⌘</kbd> + <kbd>Space</kbd> 로 Spotlight 를 열고 "터미널"을 입력해요.</p>
+            </li>
+            <li>
+              <b>한 줄 붙여 넣고 Enter</b>
+              <div class="cmd"><code id="mac-cmd">curl -fsSL https://github.com/2tvnyb864r-boop/deskpet-releases/releases/latest/download/install-mac.sh | bash</code><button id="copy-cmd">복사</button></div>
+              <p>칩(M1 이후·인텔)에 맞는 파일을 받아 응용 프로그램 폴더에 설치하고 켜요. 비밀번호는 묻지 않아요.</p>
+            </li>
+            <li>
+              <b>끝</b>
+              <p>Dock 대신 위쪽 메뉴 막대에 뽈뽈 아이콘이 생겨요.</p>
+            </li>
+          </ol>
+          <p class="note">브라우저로 받은 서명 없는 앱은 macOS 가 막아서 터미널로 설치해요. 업데이트는 앱의 <b>업데이트</b> 버튼으로 하면 돼요.</p>
+        </div>
 
-      <div class="after">
-        <h3>켜고 나서</h3>
-        <ol>
-          <li>이름을 정하고 캐릭터를 꾸며요.</li>
-          <li>Google 계정으로 로그인해요. 모임과 상점에 필요해요.</li>
-          <li>친구·모임 탭에서 모임을 만들어 초대 코드를 나누거나, 받은 코드로 들어가요.</li>
-        </ol>
-      </div>
+        <div class="after">
+          <h3>켜고 나서</h3>
+          <ol>
+            <li>이름을 정하고 캐릭터를 꾸며요.</li>
+            <li>로그인 없이 바로 써요. Google 로그인을 하면 사탕·아이템을 다른 PC에서도 그대로 써요.</li>
+            <li>친구·모임 탭에서 모임을 만들어 초대 코드를 나누거나, 받은 코드로 들어가요.</li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <section class="section" id="releases">
-      <h2>업데이트</h2>
-      <div id="timeline"><p class="sub">불러오는 중…</p></div>
-      <p class="more"><a class="link" id="all-releases" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases">지난 버전 모두 보기</a></p>
+      <details class="fold" open>
+        <summary><h2>업데이트</h2></summary>
+        <div id="timeline"><p class="sub">불러오는 중…</p></div>
+        <p class="more"><a class="link" id="all-releases" href="https://github.com/2tvnyb864r-boop/deskpet-releases/releases">지난 버전 모두 보기</a></p>
+      </details>
     </section>
   </main>
 
@@ -183,9 +192,9 @@
 
   <script src="shared/data.js?v=bcadd1e0d4"></script>
   <script src="shared/appearance.js?v=dc6ed20d44"></script>
-  <script src="shared/art.js?v=a37df376d9"></script>
+  <script src="shared/art.js?v=328d9a84e8"></script>
   <script src="shared/render.js?v=94c112d1e8"></script>
-  <script src="releases.js?v=a3de767e19"></script>
-  <script src="site.js?v=f465c64122"></script>
+  <script src="releases.js?v=9cc380fd8f"></script>
+  <script src="site.js?v=18386f8b36"></script>
 </body>
 </html>

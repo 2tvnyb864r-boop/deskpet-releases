@@ -62,6 +62,23 @@
     for (const p of $$('.install')) p.hidden = p.dataset.pane !== os;
   }
   for (const b of $$('.os-tabs button')) b.addEventListener('click', () => showOS(b.dataset.os));
+
+  // ---------- 접은 섹션 ----------
+  // 메뉴·단추로 #설치 같은 곳에 가면 그 섹션이 접혀 있어도 펼친다 (스크롤보다 먼저 펼쳐야 자리가 맞는다)
+  function reveal(hash) {
+    let t = null;
+    try { t = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { t = null; }
+    if (!t) return;
+    for (let d = t.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    const own = t.querySelector(':scope > details.fold');
+    if (own) own.open = true;
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) reveal(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
   showOS(OS === 'mac' ? 'mac' : 'win');
 
   $('#mac-cmd').textContent = MAC_CMD;
@@ -116,10 +133,14 @@
     box.textContent = '';
     if (!list.length) { box.appendChild(el('p', 'sub', '아직 올라온 버전이 없어요.')); return; }
     list.forEach((r, i) => {
-      const item = el('div', 'rel');
+      // 최신 버전만 펼쳐 두고 지난 버전은 접어 둔다 (제목을 누르면 펼쳐진다)
+      const item = el('details', 'rel');
+      item.open = i === 0;
       const h = el('h3', '', r.tag);
       h.appendChild(el('span', '', fmtDate(r.date)));
-      item.appendChild(h);
+      const sum = el('summary');
+      sum.appendChild(h);
+      item.appendChild(sum);
       const lines = noteLines(r.body);
       if (lines.length) {
         const ul = el('ul');
@@ -220,37 +241,48 @@
     p.sayUntil = performance.now() + 2600;
   }
 
-  let nextSay = performance.now() + 2000;
-  let running = true;
-  let last = performance.now();
-  function tick(now) {
-    const dt = Math.min(64, now - last);
-    last = now;
-    if (running) {
-      const live = pets.filter((p) => !p.node.hidden);
-      if (!REDUCED && now > nextSay) { say(pick(live), pick(SAYINGS)); nextSay = now + rand(3500, 6500); }
-      for (const p of live) {
-        if (now > p.until) {
-          if (REDUCED) setState(p, 'idle', now);
-          else if (p.state === 'walk') setState(p, Math.random() < 0.15 ? pick(['jump', 'wave']) : 'idle', now);
-          else setState(p, Math.random() < 0.65 ? 'walk' : 'idle', now);
-        }
-        if (p.state === 'walk') {
-          p.x += p.dir * p.speed * dt * 0.06;
-          if (p.x <= 0) { p.x = 0; p.dir = 1; }
-          if (p.x >= W - S) { p.x = W - S; p.dir = -1; }
-        }
-        if (p.sayUntil && now > p.sayUntil) { p.bubble.classList.remove('on'); p.sayUntil = 0; }
-        p.node.style.transform = `translateX(${p.x.toFixed(1)}px)`;
-        const blink = p.state === 'idle' && (now % 4200) < 160;
-        const anim = blink ? 'blink' : p.state;
-        R.mount(p.art, p.a, anim, blink ? 0 : frameOf(anim, p.t0, now), p.state === 'walk' ? p.dir : 0, S, {});
-      }
-    }
-    requestAnimationFrame(tick);
+  // 화면 밖에 있으면 프레임 루프를 아예 멈추고, 다시 보이면 이어 돌린다
+  function loop(step) {
+    let raf = 0;
+    let on = false;
+    const frame = (now) => { if (!on) return; step(now); raf = requestAnimationFrame(frame); };
+    return (want) => {
+      if (want === on) return;
+      on = want;
+      if (on) raf = requestAnimationFrame(frame);
+      else cancelAnimationFrame(raf);
+    };
   }
-  new IntersectionObserver((es) => { running = es[0].isIntersecting; }).observe(desk);
-  requestAnimationFrame(tick);
+
+  let nextSay = performance.now() + 2000;
+  let last = 0;
+  function tick(now) {
+    const dt = last ? Math.min(64, now - last) : 16;
+    last = now;
+    const live = pets.filter((p) => !p.node.hidden);
+    if (!REDUCED && now > nextSay) { say(pick(live), pick(SAYINGS)); nextSay = now + rand(3500, 6500); }
+    for (const p of live) {
+      if (now > p.until) {
+        if (REDUCED) setState(p, 'idle', now);
+        else if (p.state === 'walk') setState(p, Math.random() < 0.15 ? pick(['jump', 'wave']) : 'idle', now);
+        else setState(p, Math.random() < 0.65 ? 'walk' : 'idle', now);
+      }
+      if (p.state === 'walk') {
+        p.x += p.dir * p.speed * dt * 0.06;
+        if (p.x <= 0) { p.x = 0; p.dir = 1; }
+        if (p.x >= W - S) { p.x = W - S; p.dir = -1; }
+      }
+      if (p.sayUntil && now > p.sayUntil) { p.bubble.classList.remove('on'); p.sayUntil = 0; }
+      // 서 있을 때는 같은 값을 다시 쓰지 않는다
+      const tx = `translateX(${p.x.toFixed(1)}px)`;
+      if (p.tx !== tx) { p.tx = tx; p.node.style.transform = tx; }
+      const blink = p.state === 'idle' && (now % 4200) < 160;
+      const anim = blink ? 'blink' : p.state;
+      R.mount(p.art, p.a, anim, blink ? 0 : frameOf(anim, p.t0, now), p.state === 'walk' ? p.dir : 0, S, {});
+    }
+  }
+  const runDesk = loop(tick);
+  new IntersectionObserver((es) => { last = 0; runDesk(es[es.length - 1].isIntersecting); }).observe(desk);
 
   // ---------- 캐릭터 입혀 보기 ----------
   const ALL_SHOP = A.shopItems().map((x) => x.key);
@@ -274,8 +306,7 @@
     if (an.loop) { if (pv.loopUntil && now > pv.loopUntil) play('idle'); }
     else if (idx >= an.frames.length) { play('idle'); idx = 0; }
     const blink = pv.anim === 'idle' && (now % 3600) < 150;
-    R.mount($('#preview'), me, blink ? 'blink' : pv.anim, blink ? 0 : idx, pv.anim === 'walk' ? 1 : 0, 200, {});
-    requestAnimationFrame(previewLoop);
+    R.mount(previewBox, me, blink ? 'blink' : pv.anim, blink ? 0 : idx, pv.anim === 'walk' ? 1 : 0, 200, {});
   }
 
   function renderName() {
@@ -341,5 +372,15 @@
     });
   }
   renderAll();
-  requestAnimationFrame(previewLoop);
+
+  // 미리보기도 화면에 보이고 캐릭터 섹션이 펼쳐져 있을 때만 돌린다
+  const previewBox = $('#preview');
+  const previewFold = previewBox.closest('details');
+  const runPreview = loop(previewLoop);
+  let previewSeen = false;
+  const syncPreview = () => runPreview(previewSeen && (!previewFold || previewFold.open));
+  new IntersectionObserver((es) => { previewSeen = es[es.length - 1].isIntersecting; syncPreview(); }).observe(previewBox);
+  if (previewFold) previewFold.addEventListener('toggle', syncPreview);
+  // 처음 한 번은 바로 그려 둔다 (화면 밖이어도 빈칸이 되지 않게)
+  previewLoop(performance.now());
 })();
